@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "865761531105",
+    "project_id": "syncboard-96136",
+    "storage_bucket": "syncboard-96136.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:865761531105:android:4d2886ac53901077a5d3a0",
+        "android_client_info": {
+          "package_name": "com.hybrid"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD693bkc1s4ffG7dJsRJOptfcSRz9UW_6M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
