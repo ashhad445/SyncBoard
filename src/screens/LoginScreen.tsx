@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, KeyboardAvoidingView, Platform } from 'react-native';
 
-// Hardcoded credentials for demo/development
 const VALID_CREDENTIALS = [
   { email: 'admin', password: 'admin123' },
   { email: 'admin@syncboard.com', password: 'admin123' },
@@ -28,14 +27,14 @@ export default function LoginScreen({ navigation }: any) {
   };
 
   return (
-    <KeyboardAvoidingView 
-      style={styles.container} 
+    <KeyboardAvoidingView
+      style={styles.container}
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
       <View style={styles.formContainer}>
         <Text style={styles.title}>SyncBoard</Text>
         <Text style={styles.subtitle}>Team Management & Productivity</Text>
-        
+
         <View style={styles.inputContainer}>
           <Text style={styles.label}>Email</Text>
           <TextInput

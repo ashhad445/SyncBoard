@@ -9,14 +9,13 @@ export default function AttendanceScreen() {
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState(false);
 
-  // Since we don't have Auth yet, hardcode a user ID
   const USER_ID = 'test-user-1';
 
   useEffect(() => {
     const unsubscribe = firestore()
       .collection('attendance_logs')
       .where('userId', '==', USER_ID)
-      // Removed .orderBy('date', 'desc') to avoid needing a composite index in Firestore
+
       .onSnapshot(
         querySnapshot => {
           if (querySnapshot) {
@@ -32,14 +31,12 @@ export default function AttendanceScreen() {
               });
             });
 
-            // Sort locally (descending by timestamp)
             logsData.sort((a, b) => {
               const timeA = a.clockInTimestamp ? a.clockInTimestamp.toMillis() : Date.now();
               const timeB = b.clockInTimestamp ? b.clockInTimestamp.toMillis() : Date.now();
               return timeB - timeA;
             });
 
-            // Check the most recent log (which is now at index 0 after sorting)
             if (logsData.length > 0 && !logsData[0].clockOut) {
               currentlyClockedIn = true;
               currentLogId = logsData[0].id;
